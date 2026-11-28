@@ -1,291 +1,233 @@
-# Djaleledine — Full-Spectrum Systems, Security, Enterprise & ML Engineer
+# Djaleledine — Full-Spectrum Builder: Games, 3D WebGPU, ERPs, Mobile, Audio DSP & Local-First AI
 
-> **From bare-metal hypervisors, compilers, and eBPF kernel networking to distributed bi-temporal databases, sovereign ERPs, peer-to-peer mobile sync, WebGPU CAD, and heterogeneous GPU ML inference.**
-
-This repository serves as my **Public Engineering Manifesto & Architectural Roadmap**: **10 original, long-horizon open-source flagship projects** designed to solve real gaps that existing open-source tools leave open—spanning the entire computing stack with production-grade rigor.
+> **Software shouldn't just be dry plumbing—it should be fast, visual, interactive, and genuinely useful.**  
+> I build complete, modern, open-source products across the entire computing stack: custom C++20 games, Rust 3D WebGPU studios, full AI-assisted ERPs, local-first multiplayer webapps, offline mobile super-apps, real-time audio synths, and local AI creative tools.
 
 ---
 
-## Full-Spectrum Capability Map
+## Full-Spectrum Stack Overview
 
-| Domain | Core Technologies & Disciplines |
+| Domain | What I Build With |
 | :--- | :--- |
-| **Low-Level & OS Internals** | `C23`, `C17`, `x86_64` / `ARM64` Assembly, `KVM`, `userfaultfd`, `virtio`, Memory Allocators |
-| **Compilers & Verification** | `C++20`, `LLVM` / `MLIR`, `Z3` SMT Solver, Static Alias/Lifetime Analysis, `LSP` |
-| **Kernel & High-Perf Networking** | `C++23`, `eBPF` / `XDP`, `io_uring`, `HTTP/3 (QUIC)`, `SIMD` (`AVX2`/`NEON`), Lock-Free Rings |
-| **Storage & Distributed Systems** | `Rust`, LSM-Trees, Bi-Temporal MVCC, `Raft` Consensus, Merkle WAL, `pgwire` / `gRPC` |
-| **Enterprise ERPs & FinTech** | `Go`, `Rust`, `WebAssembly` (`wasmtime`), `PostgreSQL` (RLS), Double-Entry Ledgers, WMS/MRP |
-| **Offline-First Mobile** | `Flutter` (`Dart`), `Rust FFI` (`flutter_rust_bridge`), Delta-State CRDTs, `SQLCipher`, Noise E2EE, BLE/Wi-Fi Direct |
-| **AI/ML Systems & Reliability** | `C++20`, `CUDA`, `Vulkan` Compute, `PyO3`, `PyTorch`, `ONNX`, Speculative Decoding, Adversarial Eval |
-| **3D Graphics & Computational Geometry** | `Rust`, `WebGPU` (`wgpu`), `WGSL` Compute Shaders, `WASM`, B-Rep/SDF, Real-Time FEA |
-| **Full-Stack & Observability** | `TypeScript`, `Next.js`, `React`, `ClickHouse`, `Redis` Streams, `OpenTelemetry`, `Playwright` |
+| **Games & Real-Time C/C++** | `C++20`, `C17`, `SDL3`, `Vulkan` / `OpenGL`, Custom ECS, SIMD Physics, Lockstep Netcode |
+| **3D & WebGPU Graphics** | `Rust`, `wgpu` / `Bevy`, `WGSL` Compute Shaders, `WASM`, 3D Gaussian Splatting, PBR/SSGI |
+| **Enterprise & Full-Stack Web** | `TypeScript`, `Next.js`, `React`, `Go`, `Rust`, `PostgreSQL` (RLS), `WebAssembly` Plugins, `Docker` |
+| **Local-First Mobile** | `Flutter` (`Dart`), `Rust FFI` (`flutter_rust_bridge`), `SQLCipher`, On-Device `ONNX`/`TFLite`, P2P CRDTs |
+| **AI/ML & Creative Media** | `PyTorch`, `ONNX Runtime`, `Whisper`, `Demucs`, `FFmpeg`, `pgvector`, MCP Multi-Agent Systems |
+| **Audio DSP & Hardware** | Lock-Free `C17`/`C++20` Audio Kernels, `WASM AudioWorklet`, `WebRTC`, `ESP32` / `Raspberry Pi` |
 
 ---
 
-## Master Index: 10 Flagship Open-Source Projects
+## The 10 Flagship Open-Source Projects
 
-| # | Project | Domain Layer | Primary Stack | Open-Source Gap Solved | Target Horizon |
+| # | Project | Category | Primary Stack | What It Replaces / Solves | Horizon |
 | :---: | :--- | :--- | :--- | :--- | :---: |
-| **01** | [**AetherVMM**](#01-aethervmm--deterministic-snapshot-and-replay-microvm--time-travel-sandbox) | OS / Hypervisor / Security | `C23`, `ASM`, `Rust`, `KVM` | Lightweight KVM microVM with millisecond CoW forking **+** deterministic full-VM time-travel debugging | 6–9 mo |
-| **02** | [**SovereignCC**](#02-sovereigncc--incremental-memory-safety--capability-checking-compiler-for-legacy-c) | Compilers / Formal Methods | `C++20`, `LLVM/MLIR`, `Z3` | Compile-time spatial/lifetime verifier & arena-lowering pass for legacy C with near-zero runtime overhead | 6–10 mo |
-| **03** | [**StratumMesh**](#03-stratummesh--ebpfxdp--c23-ultra-low-memory-l4l7-proxy-with-live-traffic-time-machine) | Kernel Networking / Systems | `C++23`, `eBPF/XDP`, `io_uring` | `<10 MB` proxy combining kernel DDoS filtering with PII-redacted ring-buffer shadow-replay | 5–8 mo |
-| **04** | [**ChronoLedgerDB**](#04-chronoledgerdb--bi-temporal-hybrid-oltp-cryptographic-audit--vector-storage-engine) | Distributed Databases | `Rust`, `Raft`, `LSM`, `HNSW` | Single-engine bi-temporal SQL + Merkle-verifiable audit log + SIMD vector joins | 8–12 mo |
-| **05** | [**KinetixERP**](#05-kinetixerp--sovereign-headless-wasm-extensible-modular-enterprise-erp-kernel) | Enterprise ERPs / Full-Stack | `Go`, `Rust`, `WASM`, `Postgres`, `Next.js` | Ledger-strict headless ERP kernel with sandboxed WASM country-tax plugins & real-time WMS/MRP | 8–12 mo |
-| **06** | [**NomadSync**](#06-nomadsync--zero-server-peer-to-peer-encrypted-local-first-mobile-sync-engine) | Cross-Platform Mobile / P2P | `Flutter`, `Rust FFI`, `CRDTs`, `Noise` | Zero-server E2EE device-to-device mesh sync over BLE/Wi-Fi Direct/LAN + opportunistic cloud relay | 5–7 mo |
-| **07** | [**VortexInfer**](#07-vortexinfer--heterogeneous-speculative-decoding--tiered-kv-cache-ml-inference-runtime) | AI/ML Systems / GPU Compute | `C++20`, `CUDA`, `Vulkan`, `Rust`, `PyO3` | Heterogeneous GPU+RAM+NVMe tiered KV-cache paging & multi-node speculative decoding | 7–10 mo |
-| **08** | [**VeritasEval**](#08-veritaseval--adversarial-multimodal-ml-reliability-attribution--drift-verification-engine) | Applied ML / Multimodal Eval | `Python`, `PyTorch`, `Rust/PyO3`, `React` | Model-agnostic CI gate detecting silent drift, vision/audio shortcuts & LLM hallucinations | 4–6 mo |
-| **09** | [**TectonicCAD**](#09-tectoniccad--browser-native-parametric-3d-cad--real-time-webgpu-physicsfea-simulator) | 3D Graphics / WebGPU / WASM | `Rust`, `wgpu`, `WGSL`, `WASM`, `React` | Local-first, Git-diffable parametric B-Rep/SDF 3D CAD + 60 FPS WebGPU structural FEA | 8–12 mo |
-| **10** | [**ObsidianLens**](#10-obsidianlens--unified-full-stack-continuous-profiling-ebpf-security--causal-root-cause-platform) | Full-Stack / Observability | `Go`, `Rust/WASM`, `Next.js`, `ClickHouse` | Causal root-cause graph linking deploys, OTLP traces, DWARF flamegraphs & eBPF syscalls | 6–9 mo |
+| **01** | [**Aetherfall**](#01-aetherfall--destructible-voxel--falling-sand-action-factory-game) | C++20 Indie Game | `C++20`, `C`, `SDL3`, `Vulkan` | *Noita × Factorio × Terraria* with 100% destructible physics & co-op | 6–10 mo |
+| **02** | [**LumenSpace**](#02-lumenspace--real-time-3d-world-interior-designer--gaussian-splatting-studio) | Rust 3D / WebGPU Studio | `Rust`, `wgpu`, `WGSL`, `WASM` | Open-source *Spline × SketchUp × Phone-to-3D Gaussian Splatting* | 6–9 mo |
+| **03** | [**NexoERP**](#03-nexoerp--complete-modern-erp-offline-pos--ai-business-copilot) | Complete ERP + AI | `Next.js`, `Go`/`Rust`, `Postgres` | Modern alternative to Odoo Enterprise / NetSuite with AI copilot & offline POS | 8–12 mo |
+| **04** | [**VeloCanvas**](#04-velocanvas--multiplayer-local-first-infinite-mixed-media-workspace) | Local-First WebApp | `Next.js`, `Rust/WASM`, `CRDTs` | Open-source local-first *Miro × Notion × Heptabase* at 60 FPS | 5–8 mo |
+| **05** | [**Kora**](#05-kora--privacy-first-finance-on-device-ocr--p2p-family-mobile-super-app) | Mobile App + On-Device AI | `Flutter`, `Rust FFI`, `ONNX` | Zero-cloud finance, receipt OCR, habits & P2P family sync | 5–7 mo |
+| **06** | [**CutFlow Studio**](#06-cutflow-studio--local-first-ai-video-editor-auto-clipper--dubbing-studio) | Local AI Video App | `Rust`/`Tauri`, `FFmpeg`, `PyTorch` | Local-first *Descript × CapCut × OpusClip* with zero watermarks | 6–9 mo |
+| **07** | [**SynapseOS**](#07-synapseos--visual-multi-agent-mission-control--self-hosted-ai-workspace) | AI Agent Workspace | `Next.js`, `Python`, `Rust`, `MCP` | Visual node-graph command center for autonomous coding/research agents | 5–8 mo |
+| **08** | [**HarmoniaDSP**](#08-harmoniadsp--modular-synth-ai-stem-splitter--browser-collaborative-daw) | C/C++ Audio & Music App | `C17`/`C++20`, `WASM`, `ONNX` | *Ableton × Teenage Engineering × Browser Jam Studio* | 6–9 mo |
+| **09** | [**OmniDeck**](#09-omnideck--sub-10ms-native-command-bar-semantic-file-search--plugin-launcher) | Native Desktop Utility | `Rust`, `Tantivy`, `ONNX`, `WASM` | Open-source *Raycast × Everything Search × Local AI Spotlight* | 4–6 mo |
+| **10** | [**AeroSim**](#10-aerosim--interactive-3d-drone--robotics-rl-playground-with-hardware-export) | 3D Robotics + ML + Embedded | `Rust`/`C++`, `PyTorch RL`, `ESP32` | Interactive 3D drone/rover RL sandbox that exports to real hardware | 6–10 mo |
 
 ---
 
-## Detailed Architectural Blueprints
+## Deep Project Blueprints
 
-### 01. AetherVMM — Deterministic Snapshot-and-Replay MicroVM & Time-Travel Sandbox
-> **Layer:** OS / Hypervisor / Security Systems · **Stack:** `C23`, `x86_64` & `ARM64` Assembly, `Rust`, Linux `KVM`, `userfaultfd`, `virtio`
+### 01. Aetherfall — Destructible Voxel & Falling-Sand Action-Factory Game
+> **Category:** Custom C++20/C Indie Game · **Stack:** `C++20`, `C17`, `SDL3`, `Vulkan` / `OpenGL`, `Lua` (modding)
 
-- **The Open-Source Gap:** `Firecracker` delivers fast microVM isolation, and `rr` delivers deterministic single-process Linux replay—but open source lacks a **lightweight KVM microVM that combines millisecond Copy-on-Write (CoW) snapshot forking with deterministic full-VM time-travel debugging**. AI agent sandboxes, kernel/binary fuzzers, and flaky-CI runners desperately need to fork 1,000 clean VMs in milliseconds and rewind any crash back to the exact instruction.
-- **Core Vision:** A minimal VMM written in C23 + Rust with custom `virtio` devices that boots a stripped Linux guest in `<50ms`, forks snapshots via `userfaultfd` lazy CoW paging in `<20ms`, records non-deterministic inputs (virtual clock, entropy, external I/O), and exposes a **GDB remote stub supporting reverse-stepping (`reverse-stepi`, `reverse-continue`)** across the entire guest kernel and userland.
-- **Deep System Architecture:**
-  ```text
-  [Snapshot Image] ──(userfaultfd CoW)──▶ [KVM vCPU Loop (C23/ASM)] ◀──▶ [Deterministic Event Log]
-                                                   │                              │
-                                          [virtio-blk/net/vsock]         [GDB Time-Travel Stub]
-  ```
-- **Hard Engineering Problems Solved:**
-  1. Custom `virtio-blk`, `virtio-net`, and `virtio-vsock` ring-buffer backends with zero-copy host/guest shared memory.
-  2. `userfaultfd` lazy Copy-on-Write memory paging so forked VMs share read-only guest RAM pages until mutated.
-  3. Deterministic virtual TSC/clock, RDRAND/entropy, and interrupt injection log for 100% reproducible replay.
-  4. Checkpoint-delta + instruction-counter GDB remote protocol for reverse-debugging across kernel/userspace boundaries.
-- **Benchmarks & Quality Bar:** Cold-restore latency (`<20ms` target), memory overhead per forked VM (`<8 MB`), 100% deterministic replay verification across 1,000 randomized fuzz runs, ASan/UBSan clean host builds.
-- **Long-Term Milestones:**
-  - *Phase 1 (Months 1–2):* Minimal KVM booter in C23 booting a Linux `bzImage` over serial console.
-  - *Phase 2 (Months 3–5):* `virtio-blk`/`vsock` + snapshot save/restore + `userfaultfd` CoW forking.
-  - *Phase 3 (Months 6–9):* Deterministic I/O/timer recording, reverse-debugging GDB stub, and multi-tenant agent sandbox CLI.
+- **Why Open Source Needs This Right Now:** Open-source games rarely push modern custom-engine tech with *Noita*-style per-pixel physics AND *Factorio*-style automation. Most OSS games wrap Unity/Godot for small demos instead of showing what a lean, blazing-fast custom C++20 engine can feel like.
+- **What You Can Actually Do With It:**
+  - Blow open subterranean caverns where **every single pixel/voxel obeys physics**: water floods mineshafts, oil catches fire, acid eats through steel, steam rises and condenses, and conductive copper veins power automated smelters and turrets.
+  - Play **co-op multiplayer** with a friend, or open the **built-in live level & mod editor** to paint materials, script custom spells/machines, and see changes instantly without restarting.
+- **Under the Hood (The Serious Engineering Complexity):**
+  - Custom data-oriented Entity Component System (ECS) + custom slab/arena memory pools (zero GC pauses, locked 60–144 FPS).
+  - Multithreaded SIMD cellular-automata chunk simulation (`64×64` dirty-rect active chunks).
+  - 2D/2.5D GPU raymarched dynamic lighting, fire glow, and real-time soft shadows.
+  - Deterministic lockstep/rollback multiplayer netcode + hot-reloadable modding API.
+- **Phased Roadmap:**
+  - *Alpha (Months 1–3):* Playable falling-sand physics sandbox, player movement, dynamic lighting, 20+ interacting elements.
+  - *Beta (Months 4–6):* Automated conveyors/pipes/circuits, enemies, procedural biomes, in-game level editor.
+  - *v1.0 (Months 7–10):* Deterministic co-op multiplayer, mod workshop support, full boss progression & steam-ready polish.
 
 ---
 
-### 02. SovereignCC — Incremental Memory-Safety & Capability-Checking Compiler for Legacy C
-> **Layer:** Compilers / Static Verification / Formal Methods · **Stack:** `C++20`, `C17`, `LLVM` / `MLIR`, `Z3` SMT Solver, `LSP`
+### 02. LumenSpace — Real-Time 3D World, Interior Designer & Gaussian Splatting Studio
+> **Category:** Rust 3D & WebGPU Creative Studio · **Stack:** `Rust`, `wgpu` (`Bevy` / custom render graph), `WGSL`, `WASM`, `TypeScript`
 
-- **The Open-Source Gap:** Billions of lines of critical infrastructure C cannot be rewritten in Rust overnight. Meanwhile, dynamic sanitizers (`ASan`, `MSan`) impose **2x–3x runtime overhead** and only catch bugs on executed code paths. Open source lacks an **incremental compile-time spatial/lifetime verifier and automatic arena-lowering pass for standard C** that proves safety statically and inserts minimal checks only where proofs cannot be discharged.
-- **Core Vision:** An LLVM/MLIR-based C compiler driver and LSP analyzer that infers pointer ownership, buffer bounds, and lifetime regions across functions, uses `Z3` to mathematically eliminate redundant bounds checks, and lowers short-lived heap allocations into deterministic region/arena allocators.
-- **Deep System Architecture:**
-  ```text
-  [Legacy C Source] ─▶ [Clang/MLIR Frontend] ─▶ [Alias & Lifetime CFG] ─▶ [Z3 SMT Proof Engine]
-                                                                                  │
-  [IDE LSP / SARIF] ◀────────────────────────────────── [Proven Safe / Arena-Lowered LLVM IR]
-  ```
-- **Hard Engineering Problems Solved:**
-  1. Interprocedural pointer-aliasing and ownership/borrow inference over unstructured C control-flow graphs.
-  2. Encoding buffer-length invariants into `Z3` SMT queries to statically prove loop-index safety and elide runtime checks.
-  3. Automatic region/arena-allocator lowering for provably non-escaping allocations.
-  4. Incremental Salsa-style query caching for sub-second IDE LSP diagnostics and SARIF CI security reports.
-- **Benchmarks & Quality Bar:** SPEC/Juliet C test-suite vulnerability detection rate, runtime overhead vs `-O3` (`<3%` target) and vs `ASan`, compile-time incremental latency.
-- **Long-Term Milestones:**
-  - *Phase 1 (Months 1–3):* Clang AST/CFG extractor + intraprocedural spatial bounds checker + SARIF output.
-  - *Phase 2 (Months 4–6):* `Z3` SMT check-elision pass + interprocedural lifetime summaries.
-  - *Phase 3 (Months 7–10):* MLIR arena-lowering pass, LSP server, and real-world audit benchmarks on open-source C libraries (`zlib`, `sqlite` subsets).
+- **Why Open Source Needs This Right Now:** Proprietary tools like *Spline* and *SketchUp* lock 3D scenes behind cloud paywalls, while *Blender* is intimidating for quick interactive architectural/product staging. Meanwhile, **3D Gaussian Splatting** (turning phone videos into photorealistic 3D scenes) is exploding, yet open source lacks a unified studio where you can mix real-world 3D scans with editable PBR 3D objects right in the browser.
+- **What You Can Actually Do With It:**
+  - Import a **phone-captured 3D Gaussian Splat** of a real room, storefront, or street alongside standard `glTF`/`USDZ` 3D models.
+  - Drag-and-drop furniture, lights, and materials with snapping gizmos; drag a **time-of-day sun slider** to watch realistic shadows and bounce light shift across the room.
+  - Walk through in first-person FPS mode and **export a single interactive WebGPU link** anyone can open in Chrome/Edge/Safari.
+- **Under the Hood (The Serious Engineering Complexity):**
+  - GPU radix sorting for real-time 3D Gaussian Splatting rendered inside `WGSL` compute/fragment shaders.
+  - Physically-Based Rendering (PBR) + screen-space global illumination (SSGI) & reflections in `wgpu`.
+  - Smooth 3D transform gizmos, raycast picking, undo/redo command history, and cross-compilation to both native desktop and `WASM` + `WebGPU`.
+- **Phased Roadmap:**
+  - *Alpha (Months 1–3):* Native + browser `wgpu` viewport, `glTF` loader, PBR lighting, and transform gizmos.
+  - *Beta (Months 4–6):* Real-time WGSL 3D Gaussian Splatting renderer + material editor + sun/sky simulation.
+  - *v1.0 (Months 7–9):* First-person walkthrough mode, one-click shareable web viewer bundle, and asset library.
 
 ---
 
-### 03. StratumMesh — eBPF/XDP + C++23 Ultra-Low-Memory L4/L7 Proxy with Live Traffic Time-Machine
-> **Layer:** Kernel Networking / High-Performance Systems · **Stack:** `C++23`, `C` (`eBPF`/`XDP`), `io_uring`, `HTTP/3 (QUIC)`, `SIMD` (`AVX2`/`NEON`), `OTLP`
+### 03. NexoERP — Complete Modern ERP, Offline POS & AI Business Copilot
+> **Category:** Complete Enterprise WebApp + AI · **Stack:** `TypeScript`, `Next.js`, `Go` / `Rust` (core ledger), `PostgreSQL` (RLS), `WebAssembly` (`wasmtime`), `Docker`
 
-- **The Open-Source Gap:** `Envoy` and `HAProxy` are battle-tested, but carry heavy memory footprints or require separate external tooling for traffic mirroring and regression diffing. Open source lacks a **`<10 MB` C++23 + eBPF/XDP proxy** that combines kernel-level DDoS/rate-limiting with a built-in **PII-redacted ring-buffer traffic recorder and deterministic shadow-replay engine**.
-- **Core Vision:** An ultra-lean edge proxy where `XDP` drops malformed/rate-limited packets in the NIC driver before `sk_buff` allocation, `io_uring` + custom slab allocators handle L7 HTTP/1.1–3 routing with zero hot-path heap allocations, and a lock-free ring buffer records redacted requests for live shadow-replay against canary deployments.
-- **Deep System Architecture:**
-  ```text
-  [NIC] ─▶ [eBPF/XDP Fast-Path Filter] ─▶ [io_uring Reactor + Arena Allocator] ─▶ [Primary Upstream]
-                                                   │
-                                      [Lock-Free Ring + PII Redactor] ─▶ [Canary Shadow-Replay & Diff]
-  ```
-- **Hard Engineering Problems Solved:**
-  1. `eBPF`/`XDP` L4 SYN-flood/token-bucket filtering synchronized with user-space control maps.
-  2. `io_uring` registered buffers and per-connection slab/arena allocator achieving zero `malloc`/`free` on the hot path.
-  3. SIMD-accelerated (`AVX2`/`NEON`) HTTP header parsing and PII redaction (`Authorization`, cookies, PANs).
-  4. Lock-free SPSC/MPSC telemetry ring buffers feeding differential response comparison (status, latency, JSON schema drift).
-- **Benchmarks & Quality Bar:** `wrk2` / `oha` throughput & p99.9 tail-latency comparison vs Nginx/Envoy, RSS memory under 10k concurrent connections, `ASan`/`TSan` clean CI.
-- **Long-Term Milestones:**
-  - *Phase 1 (Months 1–2):* `io_uring` C++23 HTTP/1.1 reverse proxy with custom arena allocator.
-  - *Phase 2 (Months 3–5):* `eBPF`/`XDP` kernel rate limiter + SIMD header parser + Prometheus `/metrics`.
-  - *Phase 3 (Months 6–8):* PII-redacted ring-buffer recorder, canary shadow-replay diff engine, and HTTP/3 support.
+- **Why Open Source Needs This Right Now:** Small and mid-sized businesses hate choosing between bloated, ugly legacy ERPs (*Odoo Community* / *ERPNext* requiring expensive consultants) and expensive SaaS lock-in (*NetSuite*, *Shopify POS*). Open source desperately needs an **ERP with Linear/Stripe-level UX, true offline POS, regional tax packs, and a built-in AI copilot that actually understands your business numbers**.
+- **What You Can Actually Do With It:**
+  - **All-in-One Business Suite:** Double-entry Accounting & live P&L/cashflow charts, Multi-Warehouse Inventory & Barcode Scanning, **Offline-Capable Retail/Restaurant POS**, CRM & Quotes-to-Invoices, HR/Payroll, and Manufacturing (BOM/MRP).
+  - **Pluggable Country Tax Packs:** Drop in sandboxed tax rules (e.g., Algeria/MENA TVA & timbre fiscal, EU VAT/Factur-X, US sales tax) without touching core code.
+  - **AI Business Copilot:** Ask *"Which SKUs will stock out in 30 days? Draft purchase orders for the cheapest suppliers and explain why our Q3 margin dropped."*
+- **Under the Hood (The Serious Engineering Complexity):**
+  - Immutable double-entry General Ledger (`sum(debits) == sum(credits)`) enforced at both application and PostgreSQL constraint levels.
+  - Concurrency-safe stock reservations + `FIFO`/`WAC` inventory valuation (zero overselling under parallel POS checkouts).
+  - PostgreSQL Row-Level Security (RLS) multi-tenancy + sandboxed `wasmtime` country-tax plugins + local IndexedDB POS sync queue.
+- **Phased Roadmap:**
+  - *Alpha (Months 1–4):* Auth/RLS, Chart of Accounts, General Ledger, Products/Warehouses, Invoicing & clean Next.js UI.
+  - *Beta (Months 5–8):* Offline-first POS mode, Procurement, FIFO/WAC costing, and `wasmtime` tax plugin engine.
+  - *v1.0 (Months 9–12):* HR/Payroll, Manufacturing MRP, AI Business Copilot (grounded SQL/RAG), and one-command Docker deployment.
 
 ---
 
-### 04. ChronoLedgerDB — Bi-Temporal Hybrid OLTP, Cryptographic Audit & Vector Storage Engine
-> **Layer:** Distributed Databases / Storage Internals · **Stack:** `Rust`, Custom `LSM-Tree` + Bi-Temporal `MVCC`, `Raft`, `SIMD HNSW`, `pgwire` / `gRPC`
+### 04. VeloCanvas — Multiplayer Local-First Infinite Mixed-Media Workspace
+> **Category:** Interactive Full-Stack WebApp · **Stack:** `TypeScript`, `Next.js`, `Rust` (`WASM`), `WebGL`/`Canvas2D`, `CRDTs` (`Yjs`/`Loro`), `IndexedDB`
 
-- **The Open-Source Gap:** Regulated industries (finance, healthcare, ERPs) and AI agents constantly need **bi-temporal queries** (*"What did the database believe at `T_tx` about what was valid at `T_valid`?"*), **cryptographic tamper-evidence**, and **hybrid SQL + vector similarity joins**—forcing teams to glue together PostgreSQL, immudb, and Qdrant with fragile CDC pipelines.
-- **Core Vision:** A single distributed storage engine written in Rust from scratch: custom LSM-Tree + dual-timeline MVCC, a Merkle-tree-chained WAL providing cryptographic inclusion/consistency proofs for any historical state, Raft consensus across nodes, and an embedded SIMD HNSW index speaking `pgwire`.
-- **Deep System Architecture:**
-  ```text
-  [pgwire / gRPC] ─▶ [Vectorized SQL + HNSW Planner] ─▶ [Bi-Temporal MVCC (Valid × Tx Time)]
-                                                                 │
-                     [Raft Consensus Group] ◀──▶ [Merkle-Chained WAL + SSTable LSM Engine]
-  ```
-- **Hard Engineering Problems Solved:**
-  1. Dual-timeline (`valid_time` × `tx_time`) MVCC indexing and range-join execution without exponential compaction blowup.
-  2. Merkle-tree verifiable WAL and zero-trust proof verification APIs (`VERIFY PROOF FOR KEY k AT TX t`).
-  3. Crash-safe leveled SSTable compaction with Bloom filters and CRC32C block checksums.
-  4. Hybrid cost-based query planner combining relational predicates with SIMD-accelerated HNSW vector search.
-  5. Deterministic Raft state machine tested under simulated network partitions and disk-corruption chaos.
-- **Benchmarks & Quality Bar:** `criterion` write/read/vector benchmarks, Jepsen-style split-brain & crash-recovery property tests (`proptest`), zero `unsafe` in storage core (or Miri-verified).
-- **Long-Term Milestones:**
-  - *Phase 1 (Months 1–3):* Single-node LSM-Tree with Merkle WAL, Bloom filters, and crash-recovery tests.
-  - *Phase 2 (Months 4–7):* Bi-temporal MVCC layer + `pgwire` SQL subset + SIMD HNSW index.
-  - *Phase 3 (Months 8–12):* Multi-node Raft replication, snapshot transfer, and Jepsen-style chaos harness.
+- **Why Open Source Needs This Right Now:** *Miro*, *Figma*, and *Notion* are cloud-only—if your internet drops or they raise prices, your visual brain is locked away. Existing open-source whiteboards choke when you drop 50 PDFs, videos, and thousands of cards onto one board.
+- **What You Can Actually Do With It:**
+  - Pan and zoom across an **infinite 60 FPS canvas** where you drop PDFs, videos, voice notes, vector sketches, Kanban boards, Markdown docs, and **live runnable code blocks** side by side.
+  - **Real-time multiplayer cursors & co-editing** with teammates, plus **offline-first local semantic search** (*"find that architecture diagram I sketched near the Redis notes"*).
+- **Under the Hood (The Serious Engineering Complexity):**
+  - Rust compiled to `WASM` powering an R-tree/quadtree spatial index and viewport culling so 10,000+ rich nodes stay locked at 60 FPS.
+  - Conflict-free replicated data types (`CRDTs`) for zero-conflict offline editing + instant merge when reconnecting.
+  - Local IndexedDB storage + optional lightweight self-hosted WebSocket sync relay + local vector embeddings for offline search.
+- **Phased Roadmap:**
+  - *Alpha (Months 1–2):* Rust-WASM spatial canvas, sticky notes, vector drawing, Markdown cards, local IndexedDB persistence.
+  - *Beta (Months 3–5):* PDF/video/code-cell embeds, live multiplayer cursors via CRDTs, self-hosted sync server.
+  - *v1.0 (Months 6–8):* Offline semantic search, presentation/frame mode, and export to static HTML/Markdown.
 
 ---
 
-### 05. KinetixERP — Sovereign, Headless, WASM-Extensible Modular Enterprise ERP Kernel
-> **Layer:** Enterprise ERPs / Financial Systems / Full-Stack · **Stack:** `Go` + `Rust` (ledger/costing), `WebAssembly` (`wasmtime`), `PostgreSQL` (RLS), `TypeScript` + `Next.js`, `OpenTelemetry`
+### 05. Kora — Privacy-First Finance, On-Device OCR & P2P Family Mobile Super-App
+> **Category:** Cross-Platform Mobile App + On-Device ML · **Stack:** `Flutter` (`Dart`), `Rust` (`flutter_rust_bridge`), `SQLCipher`, `ONNX` / `TFLite`, `Noise` P2P
 
-- **The Open-Source Gap:** Existing open-source ERPs (`Odoo`, `ERPNext`) are monolithic Python ORM apps with brittle financial invariants, weak concurrency guarantees under high-volume stock reservations, and painful regional tax/payroll localization (e.g., Maghreb/MENA TVA & timbre fiscal, EU Peppol/Factur-X). Open source lacks a **headless, ledger-strict ERP kernel with sandboxed WebAssembly fiscal plugins**.
-- **Core Vision:** A multi-tenant ERP core where double-entry accounting invariants are mathematically enforced at both engine and PostgreSQL levels, inventory costing (`FIFO`/`WAC`/lot/serial) is concurrency-safe, and country-specific tax, e-invoicing, and payroll rules run as hot-swappable, sandboxed `.wasm` modules—paired with a modern Next.js operator console.
-- **Deep System Architecture:**
-  ```text
-  [Next.js Operator UI / External APIs] ─▶ [Go ERP API + Postgres RLS] ─▶ [Rust Double-Entry & WMS Engine]
-                                                     │
-                                      [Wasmtime Fiscal Plugin Sandbox] + [Transactional Outbox]
-  ```
-- **Hard Engineering Problems Solved:**
-  1. Immutable double-entry General Ledger (`sum(debits) == sum(credits)`), multi-currency FX snapshots, and reversal-only corrections.
-  2. Concurrency-safe WMS stock reservations (`SELECT ... FOR UPDATE` / fencing tokens) with `FIFO` & Weighted Average Cost (`WAC`) valuation and BOM/MRP scheduling.
-  3. Sandboxed `wasmtime` ABI allowing countries/enterprises to deploy custom tax, timbre fiscal, and e-invoice signing rules safely without core code forks.
-  4. PostgreSQL Row-Level Security (RLS) tenant isolation + Transactional Outbox for reliable async PDF/webhook/accounting-export pipelines.
-- **Benchmarks & Quality Bar:** Parallel checkout stress tests proving zero stock overselling and zero unbalanced ledger entries, OpenAPI 3.1 + Testcontainers integration suite, one-command `docker compose up`.
-- **Long-Term Milestones:**
-  - *Phase 1 (Months 1–3):* Multi-tenant Postgres RLS, Chart of Accounts, immutable General Ledger, and Auth/RBAC.
-  - *Phase 2 (Months 4–7):* Inventory/WMS (lot/serial, FIFO/WAC), Order-to-Cash, Procure-to-Pay, and Transactional Outbox.
-  - *Phase 3 (Months 8–12):* `wasmtime` fiscal plugin SDK (with Algeria + EU tax presets), MRP scheduler, and Next.js ERP Workspace.
+- **Why Open Source Needs This Right Now:** Nearly every modern finance/habit mobile app sells your spending data, forces a $10/mo subscription, and breaks completely without internet or a Firebase server.
+- **What You Can Actually Do With It:**
+  - **Snap a photo of any paper receipt or bank slip** → on-device AI extracts merchant, line items, currency, and category in `<1 second` with zero cloud upload.
+  - Track multi-currency wallets, shared household budgets, split bills, savings goals, and daily habit/fitness streaks with silky 120 Hz charts.
+  - **Sync directly phone-to-phone** with your partner/family over local Wi-Fi or encrypted relay—no central server ever sees your financial data.
+- **Under the Hood (The Serious Engineering Complexity):**
+  - Flutter adaptive Material 3 / Cupertino UI paired with a shared Rust core via `flutter_rust_bridge`.
+  - On-device quantized `ONNX`/`TFLite` receipt OCR + text classification models running smoothly on mobile NPUs/CPUs.
+  - End-to-end encrypted (`Noise` protocol) delta-state CRDT sync over LAN mDNS / peer relay + `SQLCipher` local database encryption + biometric lock.
+- **Phased Roadmap:**
+  - *Alpha (Months 1–2):* Encrypted local wallets, budgets, multi-currency tracker, and interactive Flutter charts.
+  - *Beta (Months 3–5):* Camera on-device receipt OCR + automatic categorization + habit/goal tracker.
+  - *v1.0 (Months 6–7):* Encrypted P2P family sync, CSV/PDF export, and full accessibility + dark/light polish.
 
 ---
 
-### 06. NomadSync — Zero-Server Peer-to-Peer Encrypted Local-First Mobile Sync Engine
-> **Layer:** Cross-Platform Mobile / Local-First Distributed Sync · **Stack:** `Flutter` (`Dart`), `Rust` (`flutter_rust_bridge`), `SQLCipher`, `Noise Protocol` E2EE, `BLE` / `Wi-Fi Direct` / `mDNS`
+### 06. CutFlow Studio — Local-First AI Video Editor, Auto-Clipper & Dubbing Studio
+> **Category:** Desktop Creative AI App · **Stack:** `Rust` (`Tauri`), `React` / `TypeScript`, `FFmpeg`, `WebGPU`, `PyTorch` / `ONNX` (`Whisper`, Face Tracking, TTS)
 
-- **The Open-Source Gap:** Most "offline-first" mobile apps still fail in true zero-internet environments (remote warehouses, field inspections, rural clinics, disaster relief) because every device must reach a central cloud server to exchange updates. Open source lacks a **reusable Flutter + Rust P2P mesh CRDT sync SDK** that syncs end-to-end encrypted data directly device-to-device and opportunistically reconciles with cloud relays.
-- **Core Vision:** A dual deliverable: (1) a reusable Rust CRDT + Noise E2EE P2P sync core bridged to Flutter, and (2) a flagship **Field & Warehouse Operations Mobile App** supporting offline barcode/QR scanning, encrypted local SQLite, device-to-device mesh sync over BLE/Wi-Fi Direct/LAN, and visual conflict resolution.
-- **Deep System Architecture:**
-  ```text
-  [Flutter Material 3 UI] ◀──(flutter_rust_bridge)──▶ [Rust HLC + Delta-State CRDT Engine]
-                                                               │                 │
-                                                      [SQLCipher Local DB]  [Noise E2EE Mesh (BLE/Wi-Fi/Cloud)]
-  ```
-- **Hard Engineering Problems Solved:**
-  1. Noise Protocol (`XX`/`IK`) mutual authentication, forward-secret key rotation, and peer trust management without a central PKI.
-  2. Hybrid Logical Clock (HLC) + compact delta-state CRDTs minimizing bandwidth over slow BLE/mesh links.
-  3. Chunked, resumable, content-addressed binary/photo sync across intermittent peer disconnections.
-  4. Clean Flutter layered architecture with hardware barcode scanning, biometric lock, and full WCAG accessibility.
-- **Benchmarks & Quality Bar:** Multi-device simulated packet-loss/partition CRDT convergence tests in Rust, Flutter widget & integration tests, CI building signed Android APK/AAB.
-- **Long-Term Milestones:**
-  - *Phase 1 (Months 1–2):* Rust HLC + Delta-CRDT engine + `flutter_rust_bridge` + SQLCipher persistence.
-  - *Phase 2 (Months 3–4):* LAN mDNS + BLE/Wi-Fi Direct transport with Noise E2EE handshake.
-  - *Phase 3 (Months 5–7):* Full Field/Warehouse Flutter app, chunked media sync, conflict audit UI, and optional `KinetixERP` connector.
+- **Why Open Source Needs This Right Now:** Creators pay $30–$60/month for *Descript*, *CapCut*, and *OpusClip*, wait forever to upload gigabytes of raw 4K footage to cloud servers, and get hit with watermarks. Open source needs a **fast, local-first AI video studio** that runs on your own GPU/CPU.
+- **What You Can Actually Do With It:**
+  - Drop in a 2-hour podcast, tutorial, or gameplay video → **edit the video like a Word document** by deleting words or sentences from the auto-generated transcript.
+  - Click **"Auto-Clip"** to detect high-energy viral moments, **auto-track the active speaker's face** into 9:16 TikTok/Reels framing, remove dead silences, and burn in animated karaoke captions.
+  - **One-click local AI voice dubbing** into another language using open-weight speech models.
+- **Under the Hood (The Serious Engineering Complexity):**
+  - Rust/Tauri native shell orchestrating hardware-accelerated `FFmpeg` decoding/encoding and a `WebGPU` real-time timeline preview.
+  - Local `Whisper` word-level timestamp alignment driving non-destructive EDL (Edit Decision List) video cuts.
+  - Smooth Kalman-filtered face/speaker tracking splines for jitter-free 9:16 vertical cropping + local ONNX audio denoising & voice cloning.
+- **Phased Roadmap:**
+  - *Alpha (Months 1–3):* Tauri + FFmpeg timeline, local Whisper transcription, and text-based cut/export.
+  - *Beta (Months 4–6):* Silence removal, animated word-by-word captions, and AI face-tracking 9:16 auto-reframing.
+  - *v1.0 (Months 7–9):* Viral highlight scorer, local multi-language voice dubbing, and GPU batch export.
 
 ---
 
-### 07. VortexInfer — Heterogeneous Speculative-Decoding & Tiered KV-Cache ML Inference Runtime
-> **Layer:** AI/ML Systems / GPU Compute / Distributed Edge Inference · **Stack:** `C++20`, `CUDA` & `Vulkan` Compute Shaders, `Rust` (scheduler & paged KV-cache), `Python` (`PyO3`)
+### 07. SynapseOS — Visual Multi-Agent Mission Control & Self-Hosted AI Workspace
+> **Category:** Modern AI WebApp & Agent Platform · **Stack:** `TypeScript`, `Next.js`, `Python`, `Rust` (sandbox), `PostgreSQL` (`pgvector`), `MCP`
 
-- **The Open-Source Gap:** `vLLM` dominates homogeneous datacenter GPUs and `llama.cpp` shines on single machines, but running large models across **heterogeneous consumer hardware** (e.g., an 8 GB VRAM GPU + 64 GB system RAM + NVMe, or multiple LAN machines with mixed NVIDIA/AMD/Intel iGPUs) hits memory cliffs and poor KV-cache reuse.
-- **Core Vision:** A high-performance inference runtime with custom quantized matmul kernels across both `CUDA` and `Vulkan`, **3-tier PagedAttention KV-cache (VRAM → pinned RAM → NVMe)** with radix prefix-tree sharing, **multi-node speculative decoding** (small draft model on CPU/iGPU, verifier on discrete GPU), and zero-overhead FSM grammar-constrained decoding.
-- **Deep System Architecture:**
-  ```text
-  [OpenAI-Compat / PyO3 API] ─▶ [Rust Radix KV-Cache & Speculative Scheduler]
-                                         │                      │
-                          [CUDA / Vulkan Quantized Kernels]  [VRAM ⇄ Pinned RAM ⇄ NVMe Pager]
-  ```
-- **Hard Engineering Problems Solved:**
-  1. Custom `INT4`/`Q4_K`/`FP8` dequantize-and-matmul compute kernels in CUDA and cross-vendor Vulkan GLSL/SPIR-V.
-  2. Asynchronous DMA/pinned-memory KV-cache paging across VRAM, RAM, and NVMe with prefix-tree hit optimization.
-  3. Cross-device speculative decoding pipeline (draft token tree verification in a single target forward pass).
-  4. Finite-state-machine (FSM) bitmasking for guaranteed-valid JSON Schema / SQL output with `<1%` throughput penalty.
-- **Benchmarks & Quality Bar:** Reproducible TTFT (Time-To-First-Token), tokens/sec, VRAM footprint, and perplexity benchmarks vs `llama.cpp` on mixed hardware profiles.
-- **Long-Term Milestones:**
-  - *Phase 1 (Months 1–3):* Core tensor graph + Vulkan & CUDA quantized matmul kernels + `PyO3` bindings.
-  - *Phase 2 (Months 4–6):* 3-tier Paged KV-cache + radix prefix caching + OpenAI-compatible streaming server.
-  - *Phase 3 (Months 7–10):* Speculative decoding across heterogeneous nodes + FSM constrained decoding + benchmark suite.
+- **Why Open Source Needs This Right Now:** Most AI agent frameworks are headless Python scripts where you have no idea what the agent is doing until it burns $10 of tokens or breaks a file. Teams want a **visual, interactive mission control** where humans and AI agents collaborate safely.
+- **What You Can Actually Do With It:**
+  - **Drag and wire up an AI team** on a visual node canvas (e.g., *Web Researcher* → *Software Architect* → *Coder* → *QA Reviewer*).
+  - Watch live streaming thought logs, file diffs, and browser previews in real time; **pause at approval gates** to steer or edit an agent's plan before it executes shell commands.
+  - Connect **any local LLM (`Ollama`/`vLLM`) or cloud model** plus any **Model Context Protocol (MCP)** tool server with one click.
+- **Under the Hood (The Serious Engineering Complexity):**
+  - Stateful, resumable cyclic/DAG agent execution engine with persistent checkpoints and human-in-the-loop interrupts.
+  - Isolated Rust/containerized code & terminal execution sandbox with resource limits and audit logging.
+  - Hybrid `pgvector` + BM25 shared agent memory + native MCP client/server registry + WebSocket live telemetry.
+- **Phased Roadmap:**
+  - *Alpha (Months 1–2):* Visual workflow canvas, Ollama/OpenAI model router, live streaming agent execution logs.
+  - *Beta (Months 3–5):* Sandboxed code/file/browser tools, human approval gates, and one-click MCP server integration.
+  - *v1.0 (Months 6–8):* Shared team memory, replayable execution traces, cost/latency analytics, and Docker template library.
 
 ---
 
-### 08. VeritasEval — Adversarial Multimodal ML Reliability, Attribution & Drift Verification Engine
-> **Layer:** Applied ML / Multimodal AI / MLOps Reliability · **Stack:** `Python` (`PyTorch`, `ONNX`, `Polars`), `Rust` (`PyO3` perturbation & metrics core), `TypeScript` + `React`
+### 08. HarmoniaDSP — Modular Synth, AI Stem-Splitter & Browser Collaborative DAW
+> **Category:** C/C++ Audio DSP + WebAssembly + AI · **Stack:** `C17` / `C++20`, `WebAssembly` (`AudioWorklet`), `ONNX` (`Demucs`), `WebRTC`, `TypeScript`
 
-- **The Open-Source Gap:** Training frameworks are abundant, yet ML teams routinely ship models that pass average accuracy benchmarks while failing catastrophically on **silent covariate drift, spurious vision/audio shortcut correlations, and LLM reasoning regressions**. Existing eval tools are fragmented, slow, and text-only.
-- **Core Vision:** A model-agnostic CI/CD verification gate for vision, audio, tabular, and LLM/VLM models that runs high-speed Rust-accelerated adversarial perturbations, discovers systematic failure slices via attribution clustering, computes statistical drift, and emits cryptographically signed evaluation receipts.
-- **Deep System Architecture:**
-  ```text
-  [Model (PyTorch/ONNX/API) + Eval Dataset] ─▶ [Rust/PyO3 Perturbation & Attribution Engine]
-                                                         │
-  [Failure-Slice React Explorer] ◀── [Signed CI Gate (PSI/MMD/Recall@K/Faithfulness)]
-  ```
-- **Hard Engineering Problems Solved:**
-  1. Rust `PyO3` high-throughput perturbation pipeline (lighting/occlusion/sensor noise for vision; background SNR for audio; paraphrase/contradiction/prompt-injection for LLMs).
-  2. Automated failure-slice discovery clustering Grad-CAM / Integrated Gradients / token attributions to expose shortcut learning.
-  3. Streaming statistical distribution shift detection (`PSI`, `MMD`, Wasserstein distance) on high-dimensional embeddings.
-  4. Tamper-evident JSON/SARIF evaluation receipts blocking CI merges on regression.
-- **Benchmarks & Quality Bar:** Throughput speedup vs pure-Python evaluation pipelines, `pytest` + `cargo test` suite, reproducible case-study notebooks on public vision & RAG benchmarks.
-- **Long-Term Milestones:**
-  - *Phase 1 (Months 1–2):* Rust `PyO3` metrics/drift engine + Python CLI/CI gate for tabular & LLM evals.
-  - *Phase 2 (Months 3–4):* Multimodal vision/audio perturbation suite + attribution slice clustering.
-  - *Phase 3 (Months 5–6):* Interactive React failure-slice explorer + signed CI receipts + HuggingFace/ONNX integrations.
+- **Why Open Source Needs This Right Now:** Professional DAWs (*Ableton*, *FL Studio*) are expensive and single-player, while browser music tools lack serious low-latency C/C++ synthesis and modern AI stem separation.
+- **What You Can Actually Do With It:**
+  - Patch **glowing virtual cables** between analog-modeled oscillators, ladder filters, granular samplers, step sequencers, and shimmer reverbs.
+  - Drag in **any MP3/WAV song** and split it locally with AI into separate **Vocals, Drums, Bass, and Synth stems** to mute, loop, or remix live.
+  - Plug in a real USB MIDI keyboard and **send a room link to jam live with a friend in the browser**.
+- **Under the Hood (The Serious Engineering Complexity):**
+  - Hard real-time lock-free `C17`/`C++20` DSP audio kernel (zero heap allocations, zero mutexes, zero syscalls on the audio callback thread).
+  - SIMD-optimized anti-aliased oscillators (PolyBLEP), zero-delay-feedback ladder filters, and polyphonic voice stealing compiled to both native VST/desktop and `WASM AudioWorklet`.
+  - Local `ONNX` Demucs stem separation worker + `WebRTC` DataChannel MIDI/pattern sync.
+- **Phased Roadmap:**
+  - *Alpha (Months 1–3):* Lock-free C/C++ synth & effects engine compiled to native + WASM `AudioWorklet` + interactive patch UI.
+  - *Beta (Months 4–6):* 16-track pattern sequencer, MIDI controller support, and local AI 4-stem audio splitter.
+  - *v1.0 (Months 7–9):* Real-time WebRTC multiplayer jam rooms, custom preset sharing, and WAV/stem export.
 
 ---
 
-### 09. TectonicCAD — Browser-Native Parametric 3D CAD & Real-Time WebGPU Physics/FEA Simulator
-> **Layer:** 3D Graphics / Computational Geometry / WebGPU & WASM · **Stack:** `Rust`, `WebGPU` (`wgpu`), `WGSL` Compute Shaders, `WebAssembly`, `TypeScript` + `React`
+### 09. OmniDeck — Sub-10ms Native Command Bar, Semantic File Search & Plugin Launcher
+> **Category:** Native Rust Desktop Super-Utility · **Stack:** `Rust`, `Tauri` / `gpui`, `Tantivy`, `ONNX` (`CLIP` / MiniLM), `WASM` Plugins
 
-- **The Open-Source Gap:** `FreeCAD` suffers from legacy desktop UI and topological naming fragility, while modern parametric CAD (`Onshape`, `Fusion 360`) locks engineers into proprietary cloud subscriptions. Open source lacks a **fast, local-first, Git-diffable parametric 3D CAD and real-time structural stress (FEA) simulator** running at 60 FPS both natively and in the browser.
-- **Core Vision:** A parametric 3D modeling kernel in Rust compiled to WebAssembly + WebGPU (`wgpu`) where sketches, constraints, and 3D features live in a clean declarative file format you can `git diff`, paired with GPU compute shaders that visualize von Mises structural stress and deflection in real time as you edit dimensions.
-- **Deep System Architecture:**
-  ```text
-  [Declarative Feature Tree (Git-Diffable)] ─▶ [Rust 2D Constraint Solver & B-Rep/SDF Kernel (WASM)]
-                                                         │
-                                              [wgpu / WGSL Compute Shaders (60 FPS Render + FEA)]
-  ```
-- **Hard Engineering Problems Solved:**
-  1. Non-linear 2D geometric constraint solver (Newton-Raphson / Dogleg) for tangent, concentric, symmetric, and dimensional constraints.
-  2. Persistent topological naming so downstream fillets/chamfers do not break when upstream sketch geometry changes.
-  3. Half-edge B-Rep / hybrid SDF boolean operations (`union`, `difference`, `extrude`, `revolve`) + watertight `STL`/`STEP`/`glTF` export.
-  4. Real-time tetrahedral/voxel Finite Element Analysis (FEA) solver in `WGSL` compute shaders rendering live stress heatmaps.
-- **Benchmarks & Quality Bar:** Frame-time stability (`<16.6ms` at 60 FPS on complex assemblies), watertight mesh manifold checks, deterministic constraint-solver unit tests.
-- **Long-Term Milestones:**
-  - *Phase 1 (Months 1–3):* `wgpu` viewport + 2D constraint solver + basic extrude/revolve B-Rep kernel.
-  - *Phase 2 (Months 4–7):* Persistent topological naming, CSG booleans, fillets, and STEP/STL export.
-  - *Phase 3 (Months 8–12):* WGSL compute-shader structural FEA heatmap + collaborative/Git-diffable workspace UI.
+- **Why Open Source Needs This Right Now:** Windows Search and macOS Spotlight are slow and miss context; *Raycast* is macOS-only and closed-source; *Everything* only searches filenames. Developers and power users want a **blazing-fast, cross-platform command palette that searches inside files AND images by meaning, completely offline**.
+- **What You Can Actually Do With It:**
+  - Press `Alt+Space` anywhere → search millions of files, PDFs, codebases, clipboard history, and screenshots in **`<10ms`** (*"that blue invoice PDF from March"* or *"screenshot showing nginx 502 error"*).
+  - Run instant interactive mini-apps right inside the bar: window tiling, color picker, live currency/unit math, JSON formatter, REST API tester, and Git repo switcher.
+  - Install community plugins safely (sandboxed WebAssembly) without trusting arbitrary native binaries.
+- **Under the Hood (The Serious Engineering Complexity):**
+  - Native Rust desktop UI + OS-specific instant filesystem watchers (`USN Journal` on Windows, `FSEvents` on macOS, `inotify` on Linux).
+  - Hybrid `Tantivy` full-text index + embedded `HNSW` vector index powered by local `ONNX` text & CLIP image embeddings.
+  - Sandboxed `wasmtime` plugin runtime with strict capability permissions (clipboard, HTTP, FS).
+- **Phased Roadmap:**
+  - *Alpha (Months 1–2):* Instant app/file launcher (`<10ms` filename + full-text search) on Windows/Linux/macOS.
+  - *Beta (Months 3–4):* Local ONNX semantic document + screenshot search + clipboard history manager.
+  - *v1.0 (Months 5–6):* Sandboxed WASM plugin marketplace, window manager, and developer mini-apps.
 
 ---
 
-### 10. ObsidianLens — Unified Full-Stack Continuous Profiling, eBPF Security & Causal Root-Cause Platform
-> **Layer:** Full-Stack DevTools / Distributed Observability / SecOps · **Stack:** `Go` (OTLP & eBPF ingestor), `Rust/WASM` (browser query/flamegraph engine), `TypeScript` + `Next.js`, `ClickHouse`, `PostgreSQL`, `Redis` Streams
+### 10. AeroSim — Interactive 3D Drone & Robotics RL Playground with Real Hardware Export
+> **Category:** 3D Physics + Reinforcement Learning + Embedded C · **Stack:** `Rust` (`wgpu` / `Rapier3D`) or `C++20`, `PyTorch` (PPO/SAC), `Embedded C` (`ESP32` / `STM32`)
 
-- **The Open-Source Gap:** Answering *"Which exact commit, CPU flamegraph hotspot, slow SQL query, and anomalous syscall caused this production incident?"* currently forces teams to stitch together 4–5 heavy tools (`Grafana` + `Jaeger` + `Pyroscope` + `Falco` + `Sentry`). Open source lacks a **single self-hostable platform that automatically correlates deploys, traces, continuous profiles, and eBPF syscalls into a causal root-cause graph**.
-- **Core Vision:** A lightweight eBPF + OTLP collector paired with a ClickHouse backend and a 60 FPS Next.js + Rust/WASM console that renders interactive flamegraphs, service dependency topologies, anomalous syscall alerts, and multiplayer CRDT incident timelines.
-- **Deep System Architecture:**
-  ```text
-  [eBPF Kernel Probes + OTLP Agents] ─▶ [Go Stream Ingestor + Redis] ─▶ [ClickHouse + Causal Graph Engine]
-                                                                                │
-                                        [Next.js + Rust/WASM 60 FPS Flamegraph & Incident Canvas]
-  ```
-- **Hard Engineering Problems Solved:**
-  1. Zero-instrumentation eBPF uprobes/kprobes capturing HTTP/gRPC/SQL latency, DWARF stack frames, and anomalous process syscalls.
-  2. Automated causal anomaly correlation (linking deploy SHAs, p99 latency spikes, and CPU/memory profile diffs).
-  3. Rust compiled to WebAssembly inside a Web Worker to filter, aggregate, and render 100k+ spans/samples at 60 FPS in the browser.
-  4. Real-time WebSocket tailing + multiplayer CRDT incident annotations + Playwright E2E test coverage.
-- **Benchmarks & Quality Bar:** Agent CPU overhead (`<1.5%` under load), ClickHouse ingestion throughput, 60 FPS UI frame-budget verification, full Playwright E2E + Docker Compose demo stack.
-- **Long-Term Milestones:**
-  - *Phase 1 (Months 1–3):* Go OTLP ingestor + ClickHouse schema + Next.js + Rust/WASM trace/flamegraph viewer.
-  - *Phase 2 (Months 4–6):* eBPF continuous profiler & syscall security probe + deploy-commit correlation.
-  - *Phase 3 (Months 7–9):* Automated causal root-cause graph, alerting DSL, and multiplayer CRDT incident rooms.
+- **Why Open Source Needs This Right Now:** Robotics simulators like *Gazebo* or *Isaac Sim* are either clunky/ugly or require massive enterprise GPUs and complex ROS setups. Hobbyists, students, and robotics engineers lack a **fun, playable 3D simulator where you visually build a drone/rover, watch AI learn to fly it live, and flash that exact brain onto real $5 hardware**.
+- **What You Can Actually Do With It:**
+  - Snap together frames, motors, propellers, wheels, LiDAR, and cameras in an interactive 3D garage.
+  - Drop your creation into procedural cities, forests, or wind tunnels and **watch 256 drones train simultaneously in real time** with live reward graphs and neural-network overlays.
+  - Fly manually with an Xbox/PlayStation controller to race against your own AI—then click **"Export Firmware"** to generate clean C code for an **ESP32 / Raspberry Pi / PX4** drone.
+- **Under the Hood (The Serious Engineering Complexity):**
+  - Custom batched 3D rigid-body & aerodynamics physics engine (blade-element lift, drag, wind gusts, battery sag) running parallel environments at thousands of FPS.
+  - PyTorch `PPO`/`SAC` reinforcement learning pipeline with Sim2Real domain randomization.
+  - Real-time 3D LiDAR/depth sensor raycasting in `wgpu` + quantized fixed-point/float32 `C17` neural inference codegen for microcontrollers.
+- **Phased Roadmap:**
+  - *Alpha (Months 1–3):* 3D quadcopter/rover physics sandbox, gamepad manual flight, procedural obstacle courses.
+  - *Beta (Months 4–7):* Batched parallel simulation + live PyTorch RL training visualizer + LiDAR sensor raycasting.
+  - *v1.0 (Months 8–10):* Visual 3D vehicle builder, AI-vs-Human race mode, and one-click `ESP32`/`PX4` C firmware export.
 
 ---
 
-## Engineering Standards Across Every Project
+## How Every Project Ships
 
-Every repository in this roadmap is built to senior/staff production standards from commit #1:
-- **Zero-Compromise CI/CD:** Automated GitHub Actions running `strict` typechecks, linters, unit/integration tests, and memory/thread sanitizers (`ASan`, `UBSan`, `TSan`, `Valgrind`, `clippy`).
-- **Reproducible Benchmarks:** Real measured numbers (`criterion`, `Google Benchmark`, `wrk2`, `TTFT`/`tok/s`) with exact hardware specs and scripts to reproduce.
-- **Architecture Decision Records (`docs/adr/`):** Clear documentation of design trade-offs, invariants, and failure modes.
-- **Clean Git Discipline:** Conventional Commits, semantic versioning, zero committed secrets, and zero binary bloat.
+- **Show, Don't Just Tell:** Every repo ships with interactive live demos, playable binaries, or one-command `docker compose up`, plus short walkthrough videos/GIFs right at the top of the README.
+- **Clean Architecture & Automated CI:** Strict typing, automated unit/E2E tests, memory/thread sanitizers for C/C++/Rust, and zero-bloat Git history.
+- **Built for Real Humans:** Open-source MIT/Apache-2.0 licensing, clear contributor guides, and zero proprietary cloud lock-in.
